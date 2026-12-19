@@ -21,8 +21,10 @@ export function HomePage() {
 
         let resultsArray = [];
 
+        const regExp = new RegExp(searchTerm, "i");
+
         for (let term in terms) {
-            if (term.includes(searchTerm)) {
+            if (regExp.test(term)) {
                 resultsArray.push(
                     {
                         id: crypto.randomUUID(),
