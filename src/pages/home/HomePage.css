@@ -1,0 +1,27 @@
+.homepage-container {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    margin: 10px;
+}
+
+
+
+
+
+.about-text{
+    text-align: center;
+    color: rgb(249, 239, 184);
+    font-size: 18px;
+    line-height:30px;
+    font-variant-caps:small-caps;
+    
+}

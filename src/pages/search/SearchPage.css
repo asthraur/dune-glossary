@@ -1,0 +1,26 @@
+.search-page-container{
+    width: 800px;
+}
+
+.result-heading {
+
+    font-weight: bold;
+}
+
+.search-result {
+    background-color: rgb(239, 224, 205);
+    color: rgb(57, 6, 2);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.search-result-container {
+    height: 450px;
+    width: auto;
+    flex-grow: 1;
+    overflow: scroll;
+    scrollbar-width: none;
+    overflow-x: hidden;
+}
