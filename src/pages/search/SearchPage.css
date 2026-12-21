@@ -1,4 +1,6 @@
 .search-page-container{
+    display: flex;
+    flex-direction: column;
 }
 
 .result-heading {
@@ -6,8 +8,17 @@
 }
 
 .search-result {
-    background-color: rgb(239, 224, 205);
-    color: rgb(57, 6, 2);
+    background-color: var(--sand);
+    color: var(--maroon-red);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.search-result-priority{
+    background-color: var(--deep-orange);
+    color: var(--maroon-red);
     margin-top: 10px;
     margin-bottom: 10px;
     border-radius: 5px;
@@ -15,10 +26,8 @@
 }
 
 .search-result-container {
-    height: 450px;
+    height: 400px;
     width: auto;
-    flex-grow: 1;
     overflow: scroll;
-    scrollbar-width: none;
-    overflow-x: hidden;
+    scrollbar-width: none;  
 }

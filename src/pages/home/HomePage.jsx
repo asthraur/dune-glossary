@@ -3,7 +3,7 @@ import './HomePage.css';
 import { SearchBar } from '../../components/SearchBar';
 import SandwormGif from '../../assets/sandworm.gif'
 
-export function HomePage({ setResults }) {
+export function HomePage({ glossary, setResults, advancedSearch, setAdvancedSearch }) {
 
     return (
         <div className="container">
@@ -15,7 +15,10 @@ export function HomePage({ setResults }) {
                     alt="Dune"
                 />
                 <SearchBar
+                    glossary={glossary}
                     setResults={setResults}
+                    advancedSearch={advancedSearch}
+                    setAdvancedSearch={setAdvancedSearch}
                 />
                 <p className='about-text'>
                     In studying the imperium, Arrakis, and the whole culture which produced Muad’Dib,

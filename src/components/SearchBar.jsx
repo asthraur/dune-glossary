@@ -5,44 +5,68 @@ import { searchGlossary } from '../pages/utils/searchGlossary';
 import './SearchBar.css'
 import { useEffect } from 'react';
 
-export function SearchBar({ setResults }) {
+export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSearch }) {
 
     const navigate = useNavigate();
     const location = useLocation();
-    let {searchTerm} = useParams();
-    
+    let { searchTerm } = useParams();
+
     useEffect(() => {
-        searchGlossary(searchTerm, setResults);
-    }, [searchTerm, setResults])
+        searchGlossary(glossary, searchTerm, setResults, advancedSearch);
+    }, [glossary, searchTerm, setResults, advancedSearch])
+
+    function ToggleAdvancedSearch(event) {
+        console.log(event.target.checked);
+        setAdvancedSearch(event.target.checked);
+        searchGlossary(glossary, searchTerm, setResults, advancedSearch);
+    }
 
     return (
-        <div className='search-bar-container'>
-            {location.pathname !== "/" &&
-                (<Link to={`/`}>
-                    <img
-                        className='logo-small'
-                        src={Logo}
-                        alt="Dune"
-                    />
-                </Link>)}
-            <div className='input-container'>
-                <input
-                    className='search-bar'
-                    placeholder='Search for Dune related Terminology'
-                    onKeyDown={(event) => {
-                        if (event.key === "Enter") {
-                            searchGlossary(searchTerm, setResults);
-                            navigate(`/search/${event.target.value}`)
-                        }
-                    }} />
-                <Link to={`/search/${searchTerm}`}>
-                    <button 
+        <>
+            <div className='search-bar-container'>
+                {location.pathname !== "/" &&
+                    (<Link to={`/`}>
+                        <img
+                            className='logo-small'
+                            src={Logo}
+                            alt="Dune"
+                        />
+                    </Link>)}
+                <div className='input-container'>
+                    <input
+                        className='search-bar'
+                        placeholder='Search for Dune related Terminology'
+                        onChange={(event) => {
+                            searchTerm = event.target.value
+                            console.log(searchTerm)
+                        }}
+                        defaultValue={searchTerm}
+                        onKeyDown={(event) => {
+                            if (event.key === "Enter") {
+                                searchGlossary(glossary, searchTerm, setResults, advancedSearch);
+                                navigate(`/search/${event.target.value}`)
+                            }
+                        }} />
+                    <button
                         className='search-button'
-                        onClick={() => {searchGlossary(searchTerm, setResults)}}>
+                        onClick={() => {
+                            searchGlossary(glossary, searchTerm, setResults, advancedSearch)
+                            navigate(`/search/${searchTerm}`)
+                        }}>
                         <img className="search-icon" src={searchIcon} />
                     </button>
-                </Link>
+
+                </div>
             </div>
-        </div>
+            <div className='checkbox-container'>
+                <input
+                    className="checkbox-advanced-search"
+                    type="checkbox"
+                    checked={advancedSearch}
+                    onChange={ToggleAdvancedSearch}
+                />
+                <label for="checkbox-advanced-search">Advanced Search</label>
+            </div>
+        </>
     );
 }

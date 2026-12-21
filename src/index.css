@@ -1,10 +1,17 @@
+:root{
+    --deep-orange: rgb(226, 114, 50);
+    --sand: rgb(239, 224, 205);
+    --maroon-red: rgb(83, 29, 25);
+}
+
 body{
     font-family: Candara;
-    background-color: rgb(83, 29, 25);
+    background-color: var(--maroon-red);
     color: white;
     font-size: 14px;
     margin-top: 0;
     margin-bottom: 0;
+    height: 100vh;
 }
 
 input:focus{

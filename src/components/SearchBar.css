@@ -26,7 +26,7 @@
 }
 
 .search-button {
-    background-color: rgb(193, 125, 15);
+    background-color: var(--deep-orange);
     border-radius: 0px 5px 5px 0px;
     border-style: hidden;
     height: 50px;
@@ -38,11 +38,15 @@
 }
 
 .search-button:active {
-    background-color: rgb(249, 214, 198);
+    background-color: var(--sand);
 }
 
 .search-icon {
     height: 20px;
+}
+
+.checkbox-container{
+    margin-top: 10px;
 }
 
 
