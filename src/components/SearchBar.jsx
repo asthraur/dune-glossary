@@ -11,6 +11,8 @@ export function SearchBar({ glossary, setResults }) {
     const navigate = useNavigate();
     const location = useLocation();
 
+    
+
     return (
         <div className='search-bar-container'>
             {location.pathname !== "/" &&
