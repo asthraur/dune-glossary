@@ -3,7 +3,7 @@ import './HomePage.css';
 import { SearchBar } from '../../components/SearchBar';
 import SandwormGif from '../../assets/sandworm.gif'
 
-export function HomePage({ setResults, glossary }) {
+export function HomePage({ setResults }) {
 
     return (
         <div className="container">
@@ -15,7 +15,6 @@ export function HomePage({ setResults, glossary }) {
                     alt="Dune"
                 />
                 <SearchBar
-                    glossary={glossary}
                     setResults={setResults}
                 />
                 <p className='about-text'>

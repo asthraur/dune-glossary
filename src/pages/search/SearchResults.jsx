@@ -9,7 +9,9 @@ export function SearchResults({results}) {
                         <SearchResult
                             key={result.id}
                             title={result.title}
-                            definition={result.definition} />
+                            definition={result.definition}
+                            searchTerm={result.searchTerm}
+                        />
                     );
                 })
             }

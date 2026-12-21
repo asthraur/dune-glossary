@@ -3,12 +3,11 @@ import './SearchPage.css'
 import { SearchResults } from './SearchResults';
 
 
-export function SearchPage({ results, setResults, glossary }) {
+export function SearchPage({ results, setResults}) {
 
     return (
         <div className='search-page-container'>
             <SearchBar
-                glossary={glossary}
                 setResults={setResults}
             />
             <p>{results.length} Results</p>

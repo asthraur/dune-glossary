@@ -1,17 +1,19 @@
-import { Link, useLocation, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import searchIcon from '../assets/search-icon.png';
 import Logo from '../assets/logo.svg'
 import { searchGlossary } from '../pages/utils/searchGlossary';
 import './SearchBar.css'
-import { useState } from 'react';
+import { useEffect } from 'react';
 
-export function SearchBar({ glossary, setResults }) {
+export function SearchBar({ setResults }) {
 
-    const [searchTerm, setSearchTerm] = useState();
     const navigate = useNavigate();
     const location = useLocation();
-
+    let {searchTerm} = useParams();
     
+    useEffect(() => {
+        searchGlossary(searchTerm, setResults);
+    }, [searchTerm, setResults])
 
     return (
         <div className='search-bar-container'>
@@ -27,18 +29,16 @@ export function SearchBar({ glossary, setResults }) {
                 <input
                     className='search-bar'
                     placeholder='Search for Dune related Terminology'
-                    value={searchTerm}
-                    onChange={(event) => { setSearchTerm(event.target.value) }}
                     onKeyDown={(event) => {
                         if (event.key === "Enter") {
-                            searchGlossary(searchTerm, glossary, setResults);
-                            navigate(`/search/${searchTerm}`)
+                            searchGlossary(searchTerm, setResults);
+                            navigate(`/search/${event.target.value}`)
                         }
                     }} />
                 <Link to={`/search/${searchTerm}`}>
                     <button 
                         className='search-button'
-                        onClick={() => {searchGlossary(searchTerm, glossary, setResults)}}>
+                        onClick={() => {searchGlossary(searchTerm, setResults)}}>
                         <img className="search-icon" src={searchIcon} />
                     </button>
                 </Link>
