@@ -12,17 +12,16 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
     let { searchTerm, advancedSearchParam } = useParams();
 
     useEffect(() => {
-        searchGlossary(glossary, searchTerm, setResults, advancedSearch);  
+        searchGlossary(glossary, searchTerm, setResults, advancedSearch);
     }, [glossary, searchTerm, setResults, advancedSearch])
 
     useEffect(() => {
-        console.log(advancedSearchParam);
-        setAdvancedSearch(advancedSearchParam?true:false);
-    },[advancedSearchParam, setAdvancedSearch])
+        setAdvancedSearch(advancedSearchParam ? true : false);
+    }, [advancedSearchParam, setAdvancedSearch])
 
 
-    function changePath(searchTerm, advancedSearch){
-        navigate(`/search/${searchTerm}/${advancedSearch?"advancedSearch":""}`)
+    function changePath(keyword, advancedSearch) {
+        navigate(`/search/${searchTerm}/${advancedSearch ? "advancedSearch" : ""}`)
     }
 
     return (
@@ -68,8 +67,12 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
                     type="checkbox"
                     checked={advancedSearch}
                     onChange={(event) => {
-                        //ToggleAdvancedSearch(event);
+                        if(searchTerm){
                         changePath(searchTerm, event.target.checked);
+                        } else{
+                            setAdvancedSearch(event.target.checked)
+                        }
+
                     }}
                 />
                 <label for="checkbox-advanced-search">Advanced Search</label>
