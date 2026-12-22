@@ -26,7 +26,7 @@ function App() {
           setAdvancedSearch={setAdvancedSearch}
         />
       } />
-      <Route path="/search/:searchTerm?" element={
+      <Route path="/search/:searchTerm?/:advancedSearchParam?" element={
         <SearchPage
           glossary={glossary}
           results={results}

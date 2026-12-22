@@ -1,13 +1,13 @@
 import Logo from '../../assets/logo.svg'
 import './HomePage.css';
 import { SearchBar } from '../../components/SearchBar';
-import SandwormGif from '../../assets/sandworm.gif'
+import SandwormGif from '../../assets/sandworm.png'
 
 export function HomePage({ glossary, setResults, advancedSearch, setAdvancedSearch }) {
 
     return (
         <div className="container">
-            <img src={SandwormGif}></img>
+            <img className="sandworm-flipped" src={SandwormGif}></img>
             <div className='homepage-container'>
                 <img
                     className='logo'
@@ -26,7 +26,7 @@ export function HomePage({ glossary, setResults, advancedSearch, setAdvancedSear
                     hence the definitions and explanations that can be found in this Glossary.
                 </p>
             </div>
-            <img className="sandworm-flipped" src={SandwormGif}></img>
+            <img className="sandworm" src={SandwormGif}></img>
         </div>
     );
 }

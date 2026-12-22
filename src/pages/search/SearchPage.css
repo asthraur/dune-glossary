@@ -9,7 +9,6 @@
 
 .search-result {
     background-color: var(--sand);
-    color: var(--maroon-red);
     margin-top: 10px;
     margin-bottom: 10px;
     border-radius: 5px;
@@ -18,7 +17,6 @@
 
 .search-result-priority{
     background-color: var(--deep-orange);
-    color: var(--maroon-red);
     margin-top: 10px;
     margin-bottom: 10px;
     border-radius: 5px;
@@ -30,4 +28,13 @@
     width: auto;
     overflow: scroll;
     scrollbar-width: none;  
+    color: var(--maroon-red);
+}
+
+.keyword-priority{
+    background-color: var(--sand);
+}
+
+.keyword{
+    background-color: var(--deep-orange);
 }

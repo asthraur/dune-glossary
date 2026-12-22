@@ -12,12 +12,10 @@ export function SearchResult({ title, definition, searchTerm, advancedSearch, pr
         const lowerCaseSearchTerm = searchTerm.toLowerCase();
         const searchIndex = lowerCaseArray.indexOf(lowerCaseSearchTerm)
 
-        textArray[searchIndex] = <b
-            style={priority
-                ? { color: "rgb(239, 224, 205)" }
-                : { color: "rgb(226, 114, 50)" }
-            }>{textArray[searchIndex]}</b>;
-        console.log(advancedSearch)
+        textArray[searchIndex] = <span
+            key={crypto.randomUUID}
+            className={priority?"keyword-priority":"keyword"}
+        >{textArray[searchIndex]}</span>;
 
         return textArray;
     }

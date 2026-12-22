@@ -9,16 +9,20 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
 
     const navigate = useNavigate();
     const location = useLocation();
-    let { searchTerm } = useParams();
+    let { searchTerm, advancedSearchParam } = useParams();
 
     useEffect(() => {
-        searchGlossary(glossary, searchTerm, setResults, advancedSearch);
+        searchGlossary(glossary, searchTerm, setResults, advancedSearch);  
     }, [glossary, searchTerm, setResults, advancedSearch])
 
-    function ToggleAdvancedSearch(event) {
-        console.log(event.target.checked);
-        setAdvancedSearch(event.target.checked);
-        searchGlossary(glossary, searchTerm, setResults, advancedSearch);
+    useEffect(() => {
+        console.log(advancedSearchParam);
+        setAdvancedSearch(advancedSearchParam?true:false);
+    },[advancedSearchParam, setAdvancedSearch])
+
+
+    function changePath(searchTerm, advancedSearch){
+        navigate(`/search/${searchTerm}/${advancedSearch?"advancedSearch":""}`)
     }
 
     return (
@@ -44,14 +48,14 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
                         onKeyDown={(event) => {
                             if (event.key === "Enter") {
                                 searchGlossary(glossary, searchTerm, setResults, advancedSearch);
-                                navigate(`/search/${event.target.value}`)
+                                changePath(event.target.value, advancedSearch);
                             }
                         }} />
                     <button
                         className='search-button'
                         onClick={() => {
                             searchGlossary(glossary, searchTerm, setResults, advancedSearch)
-                            navigate(`/search/${searchTerm}`)
+                            changePath(searchTerm, advancedSearch);
                         }}>
                         <img className="search-icon" src={searchIcon} />
                     </button>
@@ -63,7 +67,10 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
                     className="checkbox-advanced-search"
                     type="checkbox"
                     checked={advancedSearch}
-                    onChange={ToggleAdvancedSearch}
+                    onChange={(event) => {
+                        //ToggleAdvancedSearch(event);
+                        changePath(searchTerm, event.target.checked);
+                    }}
                 />
                 <label for="checkbox-advanced-search">Advanced Search</label>
             </div>

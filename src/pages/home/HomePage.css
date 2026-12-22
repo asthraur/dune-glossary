@@ -37,4 +37,11 @@
 
 .sandworm-flipped {
     transform: scaleX(-1);
+    height: 95%;
+    margin-top: auto;
+}
+
+.sandworm{
+    height: 95%;
+    margin-top: auto;
 }

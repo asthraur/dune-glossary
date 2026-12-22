@@ -5,7 +5,7 @@
 //highlight the part of the results that matched your search term - yucheee
 //make sentence beginning capitalized -- doneee
 //make website adjust to different formats 
-//save advanced search in path to access on reloading the page
+//save advanced search in path to access on reloading the page --easyy
 //carry search term on page load -- jaaa
 
 export function searchGlossary(glossary, searchTerm, setResults, advancedSearch) {
