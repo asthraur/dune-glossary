@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router';
 
 export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSearch }) {
 
-    let path;
+    let path = location.pathname;
     const navigate = useNavigate();
 
     // search the glossary  once on page-reload based on path params
@@ -27,7 +27,7 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
     return (
         <>
             <div className='search-bar-container'>
-                {location.pathname !== "/" &&
+                {path !== "/" &&
                     (<Link to={`/`}>
                         <img
                             className='logo-small'
