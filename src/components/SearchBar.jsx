@@ -17,8 +17,9 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
     let { searchTerm, advancedSearchParam } = useParams();
 
     useEffect(() => {
+        console.log(path);
         setAdvancedSearch(advancedSearchParam ? true : false);
-    }, [advancedSearchParam, setAdvancedSearch])
+    }, [advancedSearchParam, setAdvancedSearch, path])
 
     useEffect(() => {
         searchGlossary(glossary, searchTerm, setResults, advancedSearch);
@@ -27,7 +28,7 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
     return (
         <>
             <div className='search-bar-container'>
-                {path !== "/" &&
+                {path !== ("/dune-glossary") &&
                     (<Link to={"/"}>
                         <img
                             className='logo-small'
