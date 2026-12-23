@@ -29,30 +29,24 @@ export function searchGlossary(glossary, searchTerm, setResults, advancedSearch)
     } else {
 
         for (let key in glossary) {
-            if (regExp.test(key)) {
+            if (regExp.test(key) || (advancedSearch && regExp.test(glossary[key].definition))) {
                 resultsArray.push(
                     {
                         id: crypto.randomUUID(),
                         title: key,
                         definition: glossary[key].definition,
                         searchTerm: searchTerm,
-                        priority: true
+                        priority: regExp.test(key)
                     });
             }
         }
 
-        for (let key in glossary) {
-            if (advancedSearch && regExp.test(glossary[key].definition)) {
-                resultsArray.push(
-                    {
-                        id: crypto.randomUUID(),
-                        title: key,
-                        definition: glossary[key].definition,
-                        searchTerm: searchTerm,
-                        priority: false
-                    });
-            }
-        }
     }
+
+    //sort results by priority
+    resultsArray.sort((x, y) => {
+        return y.priority - x.priority;
+    })
+
     setResults(resultsArray);
 }

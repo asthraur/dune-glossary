@@ -25,7 +25,7 @@
 }
 
 .about-text{
-    color: rgb(249, 239, 184);
+    color: var(--sand);
 
     margin-bottom: auto;
 

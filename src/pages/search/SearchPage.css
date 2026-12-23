@@ -12,6 +12,8 @@
 
     overflow: scroll;
     scrollbar-width: none;  
+
+    border-top: 1px solid var(--sand);
 }
 
 .result-heading {
@@ -19,22 +21,24 @@
 }
 
 .search-result {
-    background-color: var(--sand);
+    color: var(--sand);
 
     margin-top: 10px;
     padding: 10px;
 
     margin-bottom: 10px;
     border-radius: 5px;
+    border: 1px solid var(--sand);
 }
 
 .keyword{
-    background-color: var(--deep-orange);
+    background-color: var(--evening-blue);
+    color: var(--maroon-red);
 }
 
 .search-result-priority{
-    background-color: var(--deep-orange);
-    
+    background-color: var(--sand);
+
     margin-top: 10px;
     margin-bottom: 10px;
     padding: 10px;
@@ -43,7 +47,7 @@
 }
 
 .keyword-priority{
-    background-color: var(--sand);
+    background-color: var(--evening-blue);
 }
 
 
