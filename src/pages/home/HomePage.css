@@ -6,6 +6,7 @@
 
     margin-left: auto;
     margin-right: auto;
+    
 }
 
 .homepage-content-container {
@@ -17,8 +18,8 @@
     margin-left: auto;
     margin-right: auto;
 
-    justify-content: center;
     scrollbar-width: none;
+    overflow: auto;
 }
 
 .logo {
