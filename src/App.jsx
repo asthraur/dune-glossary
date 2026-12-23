@@ -19,7 +19,7 @@ function App() {
 
   return (
     <Routes>
-      <Route index element={
+      <Route element={
         <HomePage
           glossary={glossary}
           setResults={setResults}
