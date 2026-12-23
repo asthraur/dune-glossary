@@ -26,7 +26,7 @@ export function HomePage({ glossary, setResults, advancedSearch, setAdvancedSear
                     hence the definitions and explanations that can be found in this Glossary.
                 </p>
             </div>
-            <img className="sandworm" src={SandwormGif}></img>
+            <img className="sandworm"src={SandwormGif}></img>
         </div>
     );
 }

@@ -20,7 +20,7 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
     }, [advancedSearchParam, setAdvancedSearch])
 
 
-    function changePath(keyword, advancedSearch) {
+    function changePath(searchTerm, advancedSearch) {
         navigate(`/search/${searchTerm}/${advancedSearch ? "advancedSearch" : ""}`)
     }
 
@@ -62,20 +62,30 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
                 </div>
             </div>
             <div className='checkbox-container'>
-                <input
-                    className="checkbox-advanced-search"
-                    type="checkbox"
-                    checked={advancedSearch}
-                    onChange={(event) => {
-                        if(searchTerm){
-                        changePath(searchTerm, event.target.checked);
-                        } else{
-                            setAdvancedSearch(event.target.checked)
-                        }
+                <div>
+                    <input
+                        className="checkbox-advanced-search"
+                        id='checkbox-advanced-search'
+                        type="checkbox"
+                        checked={advancedSearch}
+                        onChange={(event) => {
+                            if (searchTerm) {
+                                changePath(searchTerm, event.target.checked);
+                            } else {
+                                setAdvancedSearch(event.target.checked)
+                            }
 
+                        }}
+                    />
+                    <label for="checkbox-advanced-search">Advanced Search</label>
+                </div>
+                <button
+                    className='browse-entire-glossary-button'
+                    onClick={() => {
+                        searchGlossary(glossary, "everything", setResults, advancedSearch);
+                        changePath("everything", advancedSearch);
                     }}
-                />
-                <label for="checkbox-advanced-search">Advanced Search</label>
+                >Browse Entire Glossary</button>
             </div>
         </>
     );
