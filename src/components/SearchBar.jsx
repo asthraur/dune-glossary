@@ -25,11 +25,13 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
         searchGlossary(glossary, searchTerm, setResults, advancedSearch);
     }, [glossary, searchTerm, setResults, advancedSearch])
 
+    const possibleHomePaths = ["/dune-glossary", "/dune-glossary/"]
+    
     return (
         <>
             <div className='search-bar-container'>
-                {path !== ("/dune-glossary/") &&
-                    (<Link to={"/dune-glossary/"}>
+                {!possibleHomePaths.includes(path) &&
+                    (<Link to={"/"}>
                         <img
                             className='logo-small'
                             src={Logo}
