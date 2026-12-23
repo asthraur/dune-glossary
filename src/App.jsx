@@ -19,7 +19,7 @@ function App() {
 
   return (
     <Routes>
-      <Route path='/dune-glossary/' element={
+      <Route path='/' element={
         <HomePage
           glossary={glossary}
           setResults={setResults}
