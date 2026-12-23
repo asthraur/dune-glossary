@@ -1,23 +1,23 @@
-.container{
+.homepage-container{
     height: 100vh;
-    
+
     display: flex;
     flex-direction: row;
+
     margin-left: auto;
     margin-right: auto;
 }
 
-
-
-
-.homepage-container {
+.homepage-content-container {
     max-width: 600px;
+    
+    display: flex;
+    flex-direction: column;
+
     margin-left: auto;
     margin-right: auto;
 
-    display: flex;
-    flex-direction: column;
-    overflow:auto;
+    scrollbar-width: none;
 }
 
 .logo {
@@ -25,27 +25,31 @@
 }
 
 .about-text{
-    text-align: center;
     color: rgb(249, 239, 184);
+
+    margin-bottom: auto;
+
+    text-align: center;
     font-size: 18px;
     line-height:30px;
     font-variant-caps:small-caps;
-    margin-bottom: auto;
-    
 }
 
 .sandworm-flipped {
-    transform: scaleX(-1);
     height: 95vh;
+
     margin-top: auto;
+
+    transform: scaleX(-1);
 }
 
 .sandworm{
     height: 95vh;
+
     margin-top: auto;
 }
 
-@media screen and (max-width: 1000px) {
+@media (max-width: 1000px), (max-height: 500px) {
     .sandworm{
         visibility: hidden;
         display: none;

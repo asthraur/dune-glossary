@@ -1,14 +1,16 @@
 import Logo from '../../assets/logo.svg'
 import './HomePage.css';
 import { SearchBar } from '../../components/SearchBar';
-import SandwormGif from '../../assets/sandworm.png'
+import SandwormImg from '../../assets/sandworm.png'
 
 export function HomePage({ glossary, setResults, advancedSearch, setAdvancedSearch }) {
 
     return (
-        <div className="container">
-            <img className="sandworm-flipped" src={SandwormGif}></img>
-            <div className='homepage-container'>
+        <div className="homepage-container">
+            <img className="sandworm-flipped" src={SandwormImg}></img>
+
+            <div className='homepage-content-container'>
+
                 <img
                     className='logo'
                     src={Logo}
@@ -25,8 +27,10 @@ export function HomePage({ glossary, setResults, advancedSearch, setAdvancedSear
                     many unfamiliar terms occur. To increase understanding is a laudable goal,
                     hence the definitions and explanations that can be found in this Glossary.
                 </p>
+
             </div>
-            <img className="sandworm"src={SandwormGif}></img>
+            
+            <img className="sandworm"src={SandwormImg}></img>
         </div>
     );
 }

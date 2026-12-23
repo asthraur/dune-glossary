@@ -4,38 +4,49 @@
     flex-direction: column;
 }
 
+.search-result-container {
+    color: var(--maroon-red);
+
+    flex-grow: 1;
+    width: auto;
+
+    overflow: scroll;
+    scrollbar-width: none;  
+}
+
 .result-heading {
     font-weight: bold;
 }
 
 .search-result {
     background-color: var(--sand);
+
     margin-top: 10px;
+    padding: 10px;
+
     margin-bottom: 10px;
     border-radius: 5px;
-    padding: 10px;
+}
+
+.keyword{
+    background-color: var(--deep-orange);
 }
 
 .search-result-priority{
     background-color: var(--deep-orange);
+    
     margin-top: 10px;
     margin-bottom: 10px;
-    border-radius: 5px;
     padding: 10px;
-}
 
-.search-result-container {
-    flex-grow: 1;
-    width: auto;
-    overflow: scroll;
-    scrollbar-width: none;  
-    color: var(--maroon-red);
+    border-radius: 5px;
 }
 
 .keyword-priority{
     background-color: var(--sand);
 }
 
-.keyword{
-    background-color: var(--deep-orange);
-}
+
+
+
+

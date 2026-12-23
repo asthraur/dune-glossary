@@ -13,6 +13,7 @@ export function SearchPage({ glossary, results, setResults, advancedSearch, setA
                 advancedSearch={advancedSearch}
                 setAdvancedSearch={setAdvancedSearch}
             />
+            
             <p>{results.length} Results</p>
 
             <SearchResults 

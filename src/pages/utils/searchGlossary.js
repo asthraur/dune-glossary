@@ -15,48 +15,44 @@ export function searchGlossary(glossary, searchTerm, setResults, advancedSearch)
     const regExp = new RegExp(`\\b${searchTerm}`, "i");
     let resultsArray = [];
 
-    if(searchTerm === "everything"){
-        for (let entryTitle in glossary){
+    if (searchTerm === "everything") {
+        for (let key in glossary) {
             resultsArray.push(
                 {
                     id: crypto.randomUUID(),
-                    title: entryTitle,
-                    definition: glossary[entryTitle].definition,
+                    title: key,
+                    definition: glossary[key].definition,
                     searchTerm: "",
                     priority: false
                 });
         }
-        setResults(resultsArray);
-        return 0;
-    }
+    } else {
 
-    for (let entryTitle in glossary) {
-        
-        if (regExp.test(entryTitle)) {
-            resultsArray.push(
-                {
-                    id: crypto.randomUUID(),
-                    title: entryTitle,
-                    definition: glossary[entryTitle].definition,
-                    searchTerm: searchTerm,
-                    priority: true
-                });
+        for (let key in glossary) {
+            if (regExp.test(key)) {
+                resultsArray.push(
+                    {
+                        id: crypto.randomUUID(),
+                        title: key,
+                        definition: glossary[key].definition,
+                        searchTerm: searchTerm,
+                        priority: true
+                    });
+            }
         }
-        setResults(resultsArray);
-    }
 
-    for (let entryTitle in glossary) {
-    if (advancedSearch && regExp.test(glossary[entryTitle].definition)) {
-        
-            resultsArray.push(
-                {
-                    id: crypto.randomUUID(),
-                    title: entryTitle,
-                    definition: glossary[entryTitle].definition,
-                    searchTerm: searchTerm,
-                    priority: false
-                });
+        for (let key in glossary) {
+            if (advancedSearch && regExp.test(glossary[key].definition)) {
+                resultsArray.push(
+                    {
+                        id: crypto.randomUUID(),
+                        title: key,
+                        definition: glossary[key].definition,
+                        searchTerm: searchTerm,
+                        priority: false
+                    });
+            }
         }
     }
-    
+    setResults(resultsArray);
 }

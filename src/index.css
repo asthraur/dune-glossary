@@ -6,15 +6,24 @@
 }
 
 body{
-    font-family: Candara;
     background-color: var(--maroon-red);
     color: white;
+
+    font-family: Candara;
     font-size: 14px;
+
     margin-top: 0;
     margin-bottom: 0;
-    height: 100vh;
 }
 
 input:focus{
     outline: none;  
+}
+
+button:hover{
+    background-color: var(--bright-orange);
+}
+
+button:active{
+    background-color: var(--sand);
 }
