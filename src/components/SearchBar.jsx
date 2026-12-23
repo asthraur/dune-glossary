@@ -28,7 +28,7 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
         <>
             <div className='search-bar-container'>
                 {path !== "/" &&
-                    (<Link to={`/`}>
+                    (<Link to={"/"}>
                         <img
                             className='logo-small'
                             src={Logo}
