@@ -28,8 +28,8 @@ export function SearchBar({ glossary, setResults, advancedSearch, setAdvancedSea
     return (
         <>
             <div className='search-bar-container'>
-                {path !== ("/dune-glossary") &&
-                    (<Link to={"/"}>
+                {path !== ("/dune-glossary/") &&
+                    (<Link to={"/dune-glossary/"}>
                         <img
                             className='logo-small'
                             src={Logo}
