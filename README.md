@@ -1,12 +1,6 @@
-# React + Vite
+# Dune Glossary
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<i>In studying the imperium, Arrakis, and the whole culture which produced Muad’Dib, many unfamiliar terms occur. To increase understanding is a laudable goal, hence the definitions and explanations that can be found in this Glossary.</i>
 
-Currently, two official plugins are available:
+This is a companion glossary for the <b>Dune</b> books by Frank Herbert. It's meant as an easy way to look up dune specific terminology while reading. But you can also just browse it for fun!
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
